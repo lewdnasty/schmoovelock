@@ -1,0 +1,19 @@
+name: Idea for the site
+description: Suggest a feature, fix or new section for Schmoovelock.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the idea! Ideas are public so others can discuss them. Please don't include personal details.
+  - type: input
+    id: idea
+    attributes:
+      label: Your idea in one line
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us more
+      description: What would it do, and how would it help people practice?

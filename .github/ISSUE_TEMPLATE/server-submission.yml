@@ -1,0 +1,46 @@
+name: Server submission
+description: Suggest a Deadlock creator or community Discord server for the Schmoovelock list.
+title: "Server: "
+labels: ["server submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! **Every server is vetted before it's posted.** We check that the invite works, that the server is about Deadlock, and that it's run by or officially tied to the creator or community it claims to be. Approved servers are listed alphabetically, with no ranking or preference.
+
+        This submission is public. Please don't include personal details like real names, emails or locations.
+  - type: input
+    id: server_name
+    attributes:
+      label: Server name
+    validations:
+      required: true
+  - type: input
+    id: invite
+    attributes:
+      label: Permanent invite link
+      placeholder: https://discord.gg/...
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Creator or community it belongs to
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Where the creator links this server publicly
+      description: A Twitch, YouTube or social page showing the invite.
+  - type: textarea
+    id: description
+    attributes:
+      label: What's it for?
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Vetting
+      options:
+        - label: I understand the server will be vetted before it's posted.
+          required: true

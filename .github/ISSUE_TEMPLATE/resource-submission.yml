@@ -1,0 +1,46 @@
+name: Video, guide or tutorial
+description: Share a Deadlock movement video, guide, tutorial or tool.
+title: "Resource: "
+labels: ["resource submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! **Everything is vetted before it is posted.** We check that links work and are safe, that it is about Deadlock, and that it is still accurate after City Never Sleeps.
+
+        This submission is public. Please don't include personal details like real names, emails or locations, and only share other people's work by linking to it.
+  - type: input
+    id: res_title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: Creator
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: Type
+      placeholder: Video, written guide, tutorial series, clip, tool or map...
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's worth a look
+      description: What does it teach, and is it up to date with City Never Sleeps?
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Vetting
+      options:
+        - label: I understand this will be vetted before it's posted.
+          required: true

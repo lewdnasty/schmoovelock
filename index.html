@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schmoovelock: Deadlock Movement Warmup</title>
+<meta name="description" content="A 10-minute Deadlock movement warmup timer with a personal-best run log and curated movement guides, routes, creators and community hubs. Updated for City Never Sleeps.">
+<meta name="theme-color" content="#17140f">
+<meta property="og:title" content="Schmoovelock: Deadlock Movement Warmup">
+<meta property="og:description" content="10-minute pre-queue movement warmup, PB tracker and curated resources for Deadlock.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317140f'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='none' stroke='%23c9a46a' stroke-width='2.5'/%3E%3Cpath d='M16 11l4 5-4 5-4-5z' fill='%23c9a46a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#warmup">Skip to the timer</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#warmup" aria-label="Schmoovelock, back to top"><i aria-hidden="true"></i><span>Schmoovelock</span></a>
+<nav aria-label="Sections"><ul>
+<li><a href="#warmup">Warmup</a></li>
+<li><a href="#log">Run log</a></li>
+<li><a href="#spinner">Sinner's Spinner</a></li>
+<li><a href="#learn">Guides &amp; routes</a></li>
+<li><a href="#community">Community</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#submit">Submit</a></li>
+<li><a href="#about">About</a></li>
+</ul></nav>
+</div>
+</header>
+
+<main>
+<section id="warmup" class="intro">
+<div class="wrap">
+<h1>Schmoovelock</h1>
+<p class="sublede">Deadlock movement warmup</p>
+<p class="mute">A 10-minute movement routine to run before you queue, a spinner full of routes to steal, and the best places to learn more. Updated for City Never Sleeps (Sept 29, 2026).</p>
+<div class="card timer">
+<div class="row" style="justify-content:space-between">
+<div class="big" id="clock" role="timer" aria-live="off">10:00</div>
+<div class="row"><button id="go">Start</button><button class="alt" id="reset">Reset</button></div>
+</div>
+<div class="stops" id="stops"></div>
+<div class="task" id="task" aria-live="polite"></div>
+<div class="row mute small" style="gap:18px">
+<label><input type="checkbox" id="beep" checked> Chime between stops</label>
+<span><kbd>Space</kbd> start or pause · <kbd>R</kbd> reset</span>
+</div>
+<details><summary>Change stop lengths</summary>
+<div class="row" id="durs" style="margin-top:8px"></div>
+<p class="mute small">Minutes per stop. Saved in this browser.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="log">
+<div class="wrap">
+<div class="head"><h2>Run log</h2></div>
+<p class="lede">Time your routes and watch your personal bests drop.</p>
+<div class="grid2">
+<div class="card">
+<h3>Log a run</h3>
+<form id="logf" class="row" style="margin-top:10px">
+<select id="route" aria-label="Route"></select>
+<input id="secs" inputmode="decimal" placeholder="Time in seconds" aria-label="Time in seconds" style="width:170px">
+<button type="submit">Save</button>
+</form>
+<div class="row" style="margin-top:10px"><input id="newroute" placeholder="New route name" aria-label="New route name" maxlength="40"><button class="alt" id="addr" type="button">Add route</button></div>
+<p id="msg" role="status"></p>
+<p class="mute small">Saved only in this browser. Export a backup to move your times to another device.</p>
+<div class="row">
+<button class="alt" id="exp" type="button">Export backup</button>
+<label class="filebtn">Import backup<input id="imp" type="file" accept="application/json,.json" hidden></label>
+<button class="danger" id="clr" type="button">Clear all</button>
+</div>
+<div class="confirm row" id="clrc"><span>Delete everything this site saved in your browser (routes, times, stop lengths)? This can't be undone.</span><button class="danger" id="clry" type="button">Delete</button><button class="alt" id="clrn" type="button">Cancel</button></div>
+</div>
+<div class="card">
+<h3>Personal bests</h3>
+<table style="margin-top:6px"><thead><tr><th>Route</th><th class="n">Best</th><th class="n">Last</th><th class="n">Runs</th></tr></thead><tbody id="pbs"></tbody></table>
+<div class="row" style="margin-top:12px"><button class="alt" id="undo" type="button">Undo last run</button></div>
+<details style="margin-top:10px"><summary>Recent runs</summary>
+<table style="margin-top:6px"><thead><tr><th>Date</th><th>Route</th><th class="n">Time</th></tr></thead><tbody id="runs"></tbody></table>
+</details>
+</div>
+</div>
+</div>
+</section>
+
+<section id="spinner">
+<div class="wrap">
+<div class="head"><h2>Sinner's Spinner <span class="tag" style="font-family:Barlow,sans-serif;font-size:14px;vertical-align:6px">Under construction!</span></h2></div>
+<p class="note"><b>Under construction!</b> This is a demo of what the Spinner is meant to do. Right now it pulls from a small starter pool of public videos. To get it working properly, we need clips from players like you: <a href="#submit" data-kind="tip">submit your route or clip</a> and help fill the wheel.</p>
+<p class="lede">Feed it a click and it pays out a route you may not have seen or considered. Watch it, try it in Explore Map, then time yourself in the run log until it's part of your rotations.</p>
+<div class="card">
+<div class="machine">
+<div class="cab" id="cab">
+<svg viewBox="0 0 400 470" role="img" aria-labelledby="cabT">
+<title id="cabT">A gilded slot-machine cabinet with a spinning wheel of route slots and a glowing green soul window</title>
+<defs>
+<radialGradient id="soulG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b9ffd6"/><stop offset=".45" stop-color="#4cc07f"/><stop offset="1" stop-color="#1f7a47" stop-opacity="0"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c48a"/><stop offset=".5" stop-color="#b98f4f"/><stop offset="1" stop-color="#7d5c2c"/></linearGradient>
+</defs>
+<path d="M200 6 L250 40 H330 Q352 40 352 62 V420 Q352 444 328 444 H72 Q48 444 48 420 V62 Q48 40 70 40 H150 Z" fill="#211d17" stroke="url(#gold)" stroke-width="6"/>
+<path d="M200 22 L240 50 H160 Z" fill="url(#gold)"/>
+<path d="M66 60 H334 V424 H66 Z" fill="none" stroke="#c9a46a" stroke-opacity=".35" stroke-width="1.5"/>
+<g stroke="#c9a46a" stroke-opacity=".18" stroke-width="2"><path d="M200 228 L66 90"/><path d="M200 228 L334 90"/><path d="M200 228 L66 380"/><path d="M200 228 L334 380"/><path d="M200 228 L200 64"/><path d="M200 228 L66 228"/><path d="M200 228 L334 228"/></g>
+<circle cx="200" cy="228" r="134" fill="#17140f" stroke="url(#gold)" stroke-width="8"/>
+<g id="rotor"></g>
+<circle cx="200" cy="228" r="46" fill="#17140f" stroke="url(#gold)" stroke-width="5"/>
+<circle class="soul" cx="200" cy="228" r="40" fill="url(#soulG)"/>
+<path d="M200 206 l14 22 -14 22 -14 -22 z" fill="#efe6d6" fill-opacity=".85"/>
+<path d="M200 82 L188 58 H212 Z" fill="url(#gold)" stroke="#17140f" stroke-width="2"/>
+<rect x="120" y="384" width="160" height="34" rx="4" fill="#17140f" stroke="url(#gold)" stroke-width="3"/>
+<text x="200" y="406" text-anchor="middle" fill="#c9a46a" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="17" letter-spacing="2">PAYOUT</text>
+</svg>
+</div>
+<div class="payout" aria-live="polite">
+<div class="label" id="lbl">IDLE · WAITING FOR A SINNER</div>
+<h3 id="pt">Ready when you are</h3>
+<p class="mute" id="pb" style="margin:0">Spin to get a random route showcase.</p>
+<p id="pd" style="margin:0"></p>
+<div class="row" id="pa"></div>
+<div class="row" style="margin-top:6px"><button class="big-btn" id="spin">Spin the wheel</button></div>
+</div>
+</div>
+<div class="player" id="player" hidden></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="card">
+<h3>How it works</h3>
+<ul class="steps">
+<li><b>Discovery first.</b> Every slot is a route showcase recorded on the new map, picked to show lines players may not have tried.</li>
+<li><b>Creators get the credit and the views.</b> Clips play right here, embedded from the uploader's own YouTube video, so every play counts as a view for them, and each payout links to their YouTube page.</li>
+<li><b>Click to play.</b> Nothing loads from YouTube until you press play. Clips use YouTube's privacy-enhanced mode.</li>
+<li><b>Submit yours.</b> Vetted clips go on the wheel, credited to you. <a href="#submit" data-kind="tip">Submit a clip</a>.</li>
+</ul>
+</div>
+<div class="card">
+<h3>What's on the wheel</h3>
+<ol class="pool" id="pool"></ol>
+</div>
+</div>
+</div>
+</section>
+
+<section id="learn">
+<div class="wrap">
+<div class="head"><h2>Guides &amp; routes</h2></div>
+<p class="note">City Never Sleeps removed speed pads and rebuilt the city. Route videos recorded before Sept 29, 2026 are rotations to adapt, not paths to copy.</p>
+<div class="grid2">
+<div class="card">
+<h3>Start here</h3>
+<ol class="links">
+<li><a href="https://gamer-guides.com/deadlock/deadlock-movement-guide/">Gamer Guides: Movement Guide</a><span class="tag">read first</span><span class="d">Every tech, input and stamina cost, updated for the new map, including the vent wall jump and box-mantle changes.</span></li>
+<li><a href="https://guides-factory.com/guides/deadlock-movement-guide">Guides Factory: Advanced Movement</a><span class="tag">timings</span><span class="d">Exact timings for dash-jumps, slide hops and dash cancels. Use it for tech, not routes, because its source video predates the new map.</span></li>
+<li><a href="https://www.youtube.com/watch?v=s71mD3RzGu8">New Deadlock Map, New Routes &amp; Jumps</a><span class="tag">video</span><span class="d">Jump spots on the new map.</span></li>
+</ol>
+</div>
+<div class="card">
+<h3>Routes to race</h3>
+<ul class="links">
+<li><a href="https://hyperline.gg/movement">Hyperline</a><span class="tag">community routes</span><span class="d">Hundreds of player-made routes and playlists you can race in game, filterable by difficulty and hero, plus a Daily Route anyone can race (Steam sign-in).</span></li>
+<li><a href="https://www.youtube.com/watch?v=2RE-IXW8XUo">Watch This Video If Your Movement Sucks</a><span class="tag">benchmark</span><span class="d">Stamina-efficient new-map routes. Watch at 0.5× speed first, then try to match it.</span></li>
+<li><a href="https://www.youtube.com/watch?v=zPPk9Nc6-Ok">Deadlock's New 30-Second Box Routes</a><span class="d">Short, repeatable routes for all 3 lanes, both teams.</span></li>
+<li><a href="https://discord.com/servers/jumpstart-1418134156705271820">JumpStart custom movement maps</a><span class="d">Fixed start and finish lines that stay put when the city gets patched.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="community">
+<div class="wrap">
+<div class="head"><h2>Community</h2></div>
+<p class="lede">Where dedicated players trade tech and routes, plus the creators and pros worth watching.</p>
+<div class="grid3">
+<div class="card">
+<h3>Hubs</h3>
+<ul class="links">
+<li><a href="https://discord.com/servers/jumpstart-1418134156705271820">JumpStart</a><span class="tag">movement</span><span class="d">A movement-focused Discord with routes, tech talk and custom maps. About 8.5k members at the time of writing (Nov 2026).</span></li>
+<li><a href="https://discord.com/servers/deadlock-community-1243977533133820045">Deadlock Community Discord</a><span class="d">The biggest server, tied to the subreddit and the wiki.</span></li>
+<li><a href="https://www.reddit.com/r/DeadlockTheGame/">r/DeadlockTheGame</a><span class="d">Filter by Tips &amp; Guides, sort by Top → Past Month.</span></li>
+<li><a href="https://deadlock.wiki/Movement">deadlock.wiki: Movement</a><span class="d">The most rigorous tech documentation.</span></li>
+<li><a href="https://statlocker.gg/">Statlocker.gg</a> · <a href="https://deadlocklabs.gg/about/">Deadlock Labs</a><span class="d">Stat sites where high-elo players compare stats and builds.</span></li>
+<li><a href="https://forums.playdeadlock.com/">Official forums</a><span class="d">Player-made trials and challenges.</span></li>
+<li>4chan /vg/ /dlg/: <a href="https://boards.4chan.org/vg/catalog#s=dlg">catalog</a> · <a href="https://arch.b4k.dev/vg/search/subject/dlg/">archive</a><span class="d">Unvetted, so use your own judgment.</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>Creators</h3>
+<ul class="links">
+<li><a href="https://www.twitch.tv/eskay">eskay</a> · <a href="https://www.youtube.com/c/Eskay1">YouTube</a><span class="d">Streams Deadlock every day and coaches. Watch her POV for movement in real fights.</span></li>
+<li><a href="https://www.twitch.tv/shirorz">shirorz</a><span class="d">eskay's duo partner on the climb to Eternus.</span></li>
+<li>Lightbringer<span class="d">Coach for top EU team Buff Enjoyers who co-streams Night Shift.</span></li>
+<li>Leif, AverageJonas, Eido<span class="d">Their older guides still teach tech well; their routes predate the new map.</span></li>
+<li>Creator Discords<span class="d">Routes often show up there before the videos do.</span>
+<ul class="sub">
+<li><a href="https://discord.com/servers?query=deadlock">Discord's server search</a>: Discord sets the order, and it mixes in regional, LFG and mod servers.</li>
+<li>Our list, alphabetical with no ranking: <a href="https://discord.com/servers/averagejonas-252841088300220443">AverageJonas</a> · <a href="https://discord.com/servers/deadlock-night-shift-1305270945958596659">Deadlock Night Shift</a> · <a href="https://discord.gg/masayoshi">Masayoshi</a>. <a href="#submit" data-kind="server">Suggest a server</a>; every one is vetted first.</li>
+</ul></li>
+</ul>
+</div>
+<div class="card">
+<h3>Pro scene</h3>
+<ul class="links">
+<li><a href="https://www.twitch.tv/deadlocknightshift">Deadlock Night Shift</a><span class="d">Weekly EU and NA tournament broadcasts. Watch the VODs for high-level rotations.</span></li>
+<li><a href="https://www.patreon.com/DeadlockNightShift">Graveyard Shift</a><span class="d">Night Shift's Patreon show, with pro guests like bsqt, Lightbringer and Calc.</span></li>
+<li><a href="https://www.deadfrag.com/">Deadfrag</a><span class="d">A Deadlock esports site with tournament news, match results, and stats and match histories for pro players and teams. Teams to watch: Leviathan, Abrahams, Lowkey W, Floormen.</span></li>
+<li><a href="https://liquipedia.net/deadlock/Weekly_Tournaments">Liquipedia: weekly tournaments</a><span class="d">Brackets and rosters.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="glossary">
+<div class="wrap">
+<div class="head"><h2>Glossary</h2></div>
+<div class="card">
+<dl class="gloss">
+<dt>Dash-jump</dt><dd>Dash, then jump when the stamina bars flash blue. <span>2 stamina</span></dd>
+<dt>Slide hop</dt><dd>Slide, then jump while still holding crouch. <span>0 stamina</span></dd>
+<dt>Down dash</dt><dd>Double-tap crouch in mid-air. <span>0.5 stamina</span></dd>
+<dt>Dash cancel</dt><dd>Start a dash, then tap crouch to cut it short. <span>1 stamina</span></dd>
+<dt>Zip dash</dt><dd>Drop off a zipline, then strafe-dash. It goes further because air drag is off.</dd>
+<dt>Edge boost</dt><dd>Hit a ledge lip for a burst of speed or height. Exact inputs are in JumpStart and the edge-boost guides.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="submit">
+<div class="wrap">
+<div class="head"><h2>Submissions &amp; ideas</h2></div>
+<p class="lede">Help each other get better. Share a video, guide, tip or route, suggest a Discord server, or pitch an idea for the site.</p>
+<div class="grid2" style="align-items:start">
+<form class="card form" id="sf" novalidate>
+<fieldset class="kinds" id="kinds">
+<legend>What are you sharing?</legend>
+<label class="kind"><input type="radio" name="kind" value="resource" checked><span><b>Video or guide</b><span>Something that teaches movement</span></span></label>
+<label class="kind"><input type="radio" name="kind" value="tip"><span><b>Tip, route or clip</b><span>Your own trick, route or drill</span></span></label>
+<label class="kind"><input type="radio" name="kind" value="server"><span><b>Discord server</b><span>A creator or community server</span></span></label>
+<label class="kind"><input type="radio" name="kind" value="idea"><span><b>Idea for the site</b><span>A feature, fix or section</span></span></label>
+</fieldset>
+<div class="pane" data-k="resource">
+<label>Title<input id="r_title" maxlength="120" autocomplete="off"></label>
+<label>Link<input id="r_link" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://…"></label>
+<label>Creator<span class="hint">Their handle or channel name</span><input id="r_creator" maxlength="80" autocomplete="off"></label>
+<label>Type<select id="r_type"><option>Video</option><option>Written guide</option><option>Tutorial series</option><option>Clip or short</option><option>Tool or map</option><option>Other</option></select></label>
+<label>Why it's worth a look<span class="hint">What does it teach, and is it up to date with City Never Sleeps?</span><textarea id="r_why" maxlength="800"></textarea></label>
+</div>
+<div class="pane" data-k="tip" hidden>
+<label>Name your tip or route<input id="t_title" maxlength="120" autocomplete="off" placeholder="e.g. Rooftop shortcut from Uptown to mid"></label>
+<label>Explain it<span class="hint">Inputs, timing, where on the map, and which heroes it works for</span><textarea id="t_how" maxlength="1500"></textarea></label>
+<label>YouTube link to your clip<span class="hint">Optional, but needed for the Spinner. It plays from your upload, so the views are yours.</span><input id="t_link" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://youtube.com/…"></label>
+<label>Credit as<span class="hint">Optional. Leave blank to stay anonymous on the site.</span><input id="t_credit" maxlength="60" autocomplete="off"></label>
+</div>
+<div class="pane" data-k="server" hidden>
+<label>Server name<input id="s_name" maxlength="80" autocomplete="off"></label>
+<label>Permanent invite link<input id="s_invite" maxlength="120" inputmode="url" autocomplete="off" placeholder="https://discord.gg/…"></label>
+<label>Creator or community it belongs to<input id="s_owner" maxlength="80" autocomplete="off"></label>
+<label>Where the creator links it publicly<span class="hint">A Twitch, YouTube or social page showing the invite, so we can confirm it's official</span><input id="s_proof" maxlength="200" inputmode="url" autocomplete="off" placeholder="https://…"></label>
+<label>What's it for?<textarea id="s_desc" maxlength="500"></textarea></label>
+</div>
+<div class="pane" data-k="idea" hidden>
+<label>Your idea in one line<input id="i_title" maxlength="120" autocomplete="off"></label>
+<label>Tell us more<textarea id="i_more" maxlength="1500"></textarea></label>
+</div>
+<label class="check"><input type="checkbox" id="ok"> I understand my submission will be vetted before anything is posted, and that it will be public on GitHub.</label>
+<p class="err" id="err" role="alert"></p>
+<div class="row"><button type="submit">Continue on GitHub</button></div>
+</form>
+<div class="card">
+<h3>How it works</h3>
+<ol class="steps">
+<li>Fill in the form. Nothing is sent from this page.</li>
+<li><b>Continue on GitHub</b> opens a pre-filled submission. Check it and submit it there (free GitHub account needed).</li>
+<li><b>Everything is vetted before it's posted.</b> We check that links work and are safe, that it's about Deadlock and still accurate, and that Discord servers are officially tied to who they claim.</li>
+<li>Approved submissions go on the site credited to their creator. You'll get a reply on GitHub either way.</li>
+</ol>
+<p class="mute small">Submissions are public and show your GitHub username, so leave out real names, emails and locations. Share other people's work by linking to it. No partnership, payment or ranking is involved, and we may decline without a detailed reason.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<div class="head"><h2>About this site</h2></div>
+<div class="grid2">
+<div class="card disc">
+<h3>AI disclosure</h3>
+<p>This site was made with AI. <a href="https://github.com/lewdnasty">charmie</a> designed and directed it and built it with Claude, an AI assistant made by Anthropic. Claude wrote the code, layout, wording, drill plan and glossary, and did the research behind the resource lists. charmie reviews everything before release, but AI can still get things wrong, so check the linked sources before you rely on a tip. No AI runs on this site.</p>
+</div>
+<div class="card disc">
+<h3>Privacy</h3>
+<ul>
+<li><b>No tracking:</b> no accounts, cookies, analytics or ads.</li>
+<li><b>Your data stays with you:</b> run times, stop lengths and whether you've closed the AI notice are saved only in your browser. "Clear all" or your browser settings removes them.</li>
+<li><b>What loads:</b> fonts and files come only from this site. Spinner clips load from YouTube's privacy-enhanced mode (youtube-nocookie.com) only after you press play; from then on, YouTube receives your connection details under its own privacy policy.</li>
+<li><b>Hosting and links:</b> GitHub hosts the site and may keep standard server logs. Outside links take you to sites with their own policies.</li>
+<li><b>Source code:</b> public and free to read, copy or improve under the GPL v3 at <a href="https://github.com/lewdnasty/schmoovelock">github.com/lewdnasty/schmoovelock</a>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p class="row" style="gap:20px"><a href="https://github.com/lewdnasty">GitHub</a><a href="https://ko-fi.com/charmie_lewdnasty">Support on Ko-fi</a><a href="#about">AI disclosure &amp; privacy</a><a href="#warmup">Back to top</a></p>
+<p class="mute">Made by charmie. Free software under the <a href="LICENSE">GNU GPL v3</a>; fonts under the SIL Open Font License. Fan-made and not affiliated with or endorsed by Valve. Deadlock is a trademark of Valve Corporation. All linked guides, videos and communities belong to their creators. Resources last checked Nov 27, 2026.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IDLE="Load into Sandbox with unlimited stamina on, then press Start.";
+const P=[
+ {n:"Sandbox",c:"var(--yellow)",m:2,t:"Sandbox, unlimited stamina: 20 dash-jumps, then 10 dash-jump → slide → hop chains. Clean inputs, no rushing."},
+ {n:"Route",c:"var(--blue)",m:6,t:"Explore Map or a JumpStart custom map: timed runs of your benchmark route. Switch to normal stamina for the last run, then log your time."},
+ {n:"Box route",c:"var(--green)",m:2,t:"One box route at full speed. Log it, then queue up."}
+];
+const sm=store.get("schmoove-durs");if(Array.isArray(sm))sm.forEach((v,i)=>{if(P[i]&&v>0&&v<=60)P[i].m=v});
+let total,left,timer=null,last=-1,t0,l0;
+const stopsEl=$("stops");
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function build(){
+ total=P.reduce((a,p)=>a+p.m*60,0);left=total;last=-1;
+ stopsEl.innerHTML=P.map((p,i)=>`<button class="stop" style="--c:${p.c}" data-i="${i}" aria-label="Jump to ${p.n}"><i class="fill"></i><b>${i+1}. ${p.n}</b><span>${p.m} min</span></button>`).join("");
+ $("durs").innerHTML=P.map((p,i)=>`<label>${p.n} <input type="number" min="1" max="60" step="1" value="${p.m}" data-i="${i}"></label>`).join("");
+ $("task").textContent=IDLE;render();
+}
+function phaseAt(el){let a=0;for(let i=0;i<P.length;i++){const s=P[i].m*60;if(el<a+s)return[i,el-a];a+=s}return[P.length-1,P[P.length-1].m*60]}
+let AC;
+function chime(){if(!$("beep").checked)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.2,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.4);o.start();o.stop(AC.currentTime+.4)}catch(e){}}
+function render(){
+ const el=total-left,[i,into]=phaseAt(el);
+ $("clock").textContent=fmt(left);
+ document.title=(timer?fmt(left)+" · ":"")+"Schmoovelock: Deadlock Movement Warmup";
+ [...stopsEl.children].forEach((b,k)=>{b.classList.toggle("on",k===i&&left>0);b.querySelector(".fill").style.width=(k<i?100:k===i?Math.min(100,into/(P[k].m*60)*100):0)+"%"});
+ if(left<=0){$("task").textContent="Warmup done. Go queue.";return}
+ if(i!==last){if(last>=0&&timer)chime();last=i;if(timer||el>0)$("task").textContent=P[i].t}
+}
+function tick(){left=l0-(performance.now()-t0)/1000;if(left<=0){left=0;stop();chime()}render()}
+function stop(){clearInterval(timer);timer=null;$("go").textContent=left>0&&left<total?"Resume":"Start";render()}
+function toggle(){if(timer){stop();return}if(left<=0){left=total;last=-1}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}t0=performance.now();l0=left;timer=setInterval(tick,200);$("go").textContent="Pause";const[i]=phaseAt(total-left);$("task").textContent=P[i].t;last=i;render()}
+function reset(){clearInterval(timer);timer=null;left=total;last=-1;$("go").textContent="Start";$("task").textContent=IDLE;render()}
+$("go").onclick=toggle;$("reset").onclick=reset;
+stopsEl.onclick=e=>{const b=e.target.closest(".stop");if(!b)return;const i=+b.dataset.i;const run=!!timer;clearInterval(timer);timer=null;left=total-P.slice(0,i).reduce((a,p)=>a+p.m*60,0);last=i;$("task").textContent=P[i].t;if(run)toggle();else{$("go").textContent="Resume";render()}};
+$("durs").onchange=e=>{const i=+e.target.dataset.i,v=Math.round(+e.target.value);if(!(v>=1&&v<=60)){e.target.value=P[i].m;return}P[i].m=v;store.set("schmoove-durs",P.map(p=>p.m));clearInterval(timer);timer=null;$("go").textContent="Start";build()};
+document.addEventListener("keydown",e=>{if(e.target.closest("input,select,textarea,button,summary,a,dialog[open]"))return;if(e.code==="Space"){e.preventDefault();toggle()}else if(e.key==="r"||e.key==="R")reset()});
+build();
+
+const KEY="schmoove-v1";
+const DEF={routes:["Benchmark route","Box route","JumpStart map"],runs:[]};
+const valid=s=>s&&Array.isArray(s.routes)&&Array.isArray(s.runs)&&s.routes.every(r=>typeof r==="string")&&s.runs.every(x=>x&&typeof x.r==="string"&&typeof x.t==="number"&&x.t>0&&typeof x.d==="number");
+let D=valid(store.get(KEY))?store.get(KEY):structuredClone(DEF);
+const save=()=>store.set(KEY,D);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>{$("msg").textContent=t;clearTimeout(say.h);say.h=setTimeout(()=>$("msg").textContent="",4000)};
+function draw(){
+ const cur=$("route").value;
+ $("route").innerHTML=D.routes.map(r=>`<option>${esc(r)}</option>`).join("");
+ if(D.routes.includes(cur))$("route").value=cur;
+ $("pbs").innerHTML=D.routes.map(r=>{const rs=D.runs.filter(x=>x.r===r);if(!rs.length)return`<tr><td>${esc(r)}</td><td class="n mute">–</td><td class="n mute">–</td><td class="n">0</td></tr>`;const b=Math.min(...rs.map(x=>x.t)),l=rs[rs.length-1].t;return`<tr><td>${esc(r)}</td><td class="n pb">${b.toFixed(2)}s</td><td class="n">${l.toFixed(2)}s</td><td class="n">${rs.length}</td></tr>`}).join("");
+ const rec=D.runs.slice(-10).reverse();
+ $("runs").innerHTML=rec.length?rec.map(x=>{const pb=Math.min(...D.runs.filter(y=>y.r===x.r).map(y=>y.t))===x.t;return`<tr><td>${esc(new Date(x.d).toLocaleDateString())}</td><td>${esc(x.r)}</td><td class="n${pb?" pb":""}">${x.t.toFixed(2)}s${pb?" PB":""}</td></tr>`}).join(""):`<tr><td colspan="3" class="mute">No runs yet. Finish the Route stop and log your first time.</td></tr>`;
+ $("undo").disabled=!D.runs.length;
+}
+$("logf").onsubmit=e=>{e.preventDefault();const t=parseFloat($("secs").value);if(!(t>0&&t<36000)){say("Enter a time in seconds, like 42.5.");return}const r=$("route").value,prev=D.runs.filter(x=>x.r===r).map(x=>x.t);D.runs.push({r,t,d:Date.now()});$("secs").value="";save();draw();say(!prev.length||t<Math.min(...prev)?"New PB on "+r+"!":"Saved.")};
+$("addr").onclick=()=>{const v=$("newroute").value.trim().slice(0,40);if(!v)return;if(D.routes.includes(v)){say("That route already exists.");return}D.routes.push(v);$("newroute").value="";save();draw();$("route").value=v};
+$("undo").onclick=()=>{if(!D.runs.length)return;D.runs.pop();save();draw();say("Last run removed.")};
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));a.download="schmoovelock-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const s=JSON.parse(await f.text());if(!valid(s))throw 0;D={routes:[...new Set(s.routes.map(r=>r.slice(0,40)))],runs:s.runs};save();draw();say("Backup imported.")}catch(err){say("That file isn't a valid backup.")}};
+$("clr").onclick=()=>$("clrc").classList.add("show");
+$("clrn").onclick=()=>$("clrc").classList.remove("show");
+$("clry").onclick=()=>{D=structuredClone(DEF);save();try{localStorage.removeItem("schmoove-durs");localStorage.removeItem("schmoove-seen-disclosure")}catch(e){}draw();$("clrc").classList.remove("show");say("All data cleared.")};
+draw();
+
+
+
+/* Sinner's Spinner */
+const POOL=[
+ {t:"Watch This Video If Your Movement Sucks",k:"Video · new-map routes",d:"Different routes for the new map, kept stamina-efficient but still fast.",y:"2RE-IXW8XUo"},
+ {t:"New Deadlock Map, New Routes & Jumps",k:"Video · routes and jump spots",d:"Routes and jump spots around the City Never Sleeps map.",y:"s71mD3RzGu8"},
+ {t:"Deadlock's New 30-Second Box Routes",k:"Video · box routes",d:"Efficient box routes for all 3 lanes, both teams.",y:"zPPk9Nc6-Ok"},
+ {t:"I Spent All Night Finding Box Routes on the New Map",k:"Video · box routes",d:"Testing which new-map box routes are actually worth using.",y:"Fy7MfEzLVfM"},
+ {t:"The Ultimate Guide to Deadlock Box Routes",k:"Video · box routes",d:"The optimal box routes on the new map, lane by lane.",y:"3ndmMucbEG4"},
+ {t:"New map = new playground for movement",k:"Short · edge boosts and corners",d:"How many corners, edges and rooftops the new map gives you to boost off.",y:"sgFu-5amVMk"},
+ {t:"Nouvelle map Deadlock : tout en détail (+ routes box)",k:"Video · French · box routes",d:"A full breakdown of the new map with box routes, in French.",y:"W_r-7JGl9S8"},
+ {t:"Hyperline: today's Daily Route",k:"Interactive · race it in game",d:"One trending community route a day, which anyone can race on any hero.",u:"https://hyperline.gg/movement"}
+];
+const N=POOL.length,SEG=360/N,WR=130,CX=200,CY=228,COL=["#c9a46a","#3a3328","#8a6a33","#2b2620"];
+const ptc=(a,r)=>[CX+r*Math.sin(a*Math.PI/180),CY-r*Math.cos(a*Math.PI/180)];
+$("rotor").innerHTML=POOL.map((p,i)=>{const a0=i*SEG,a1=a0+SEG,[x0,y0]=ptc(a0,WR),[x1,y1]=ptc(a1,WR),[lx,ly]=ptc(a0+SEG/2,WR-30);
+ return `<path d="M${CX} ${CY} L${x0} ${y0} A${WR} ${WR} 0 0 1 ${x1} ${y1} Z" fill="${COL[i%4]}" stroke="#17140f" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" transform="rotate(${a0+SEG/2} ${lx} ${ly})" fill="${i%4===0?"#17140f":"#efe6d6"}" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="22">${i+1}</text>`}).join("");
+const href=p=>p.y?"https://www.youtube.com/watch?v="+p.y:p.u;
+const drawPool=w=>{$("pool").innerHTML=POOL.map((p,i)=>`<li${i===w?' class="won"':""}><a href="${esc(href(p))}" rel="noopener">${esc(p.t)}</a> <span class="mute">· ${esc(p.k)}</span></li>`).join("")};
+drawPool(-1);
+const player=$("player");
+function stage(p){
+ player.hidden=!p.y;if(!p.y){player.innerHTML="";return}
+ player.innerHTML=`<div><p style="margin:0 0 12px;color:#efe6d6">Click to play from the creator's YouTube upload.<br><span style="color:#b5a990;font-size:15px">Loads from youtube-nocookie.com only when you press play.</span></p><button id="playbtn" type="button">▶ Play clip</button></div>`;
+ $("playbtn").onclick=()=>{player.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.y)}?autoplay=1&rel=0" title="${esc(p.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
+}
+let rot=0,busy=false,lastWin=-1;
+$("spin").onclick=()=>{
+ if(busy)return;busy=true;$("spin").disabled=true;$("cab").classList.add("spinning");
+ let i;do{i=Math.floor(Math.random()*N)}while(N>1&&i===lastWin);lastWin=i;
+ rot+=360*5+((360-(i*SEG+SEG/2)-rot%360)%360+360)%360;
+ $("rotor").style.transform=`rotate(${rot}deg)`;
+ $("lbl").textContent="SPINNING…";$("pt").textContent="…";$("pb").textContent="";$("pd").textContent="";$("pa").innerHTML="";stage({});
+ const done=()=>{const p=POOL[i];busy=false;$("spin").disabled=false;$("spin").textContent="Spin again";$("cab").classList.remove("spinning");
+  $("lbl").textContent="PAYOUT · SLOT "+(i+1);$("pt").textContent=p.t;$("pb").textContent=p.k;$("pd").textContent=p.d;
+  $("pa").innerHTML=`<a class="btnlink" href="${esc(href(p))}" rel="noopener">${p.y?"Open on YouTube":"Open Hyperline"}</a><a class="btnlink" href="#log">Time it</a>`;
+  stage(p);drawPool(i)};
+ setTimeout(done,matchMedia("(prefers-reduced-motion: reduce)").matches?50:4300);
+};
+
+/* Submissions */
+const REPO="https://github.com/lewdnasty/schmoovelock/issues/new";
+const v=id=>$(id).value.trim();
+const isUrl=s=>/^https?:\/\/\S+\.\S+/i.test(s);
+const kind=()=>document.querySelector("input[name=kind]:checked").value;
+function showKind(){const k=kind();document.querySelectorAll(".pane").forEach(p=>p.hidden=p.dataset.k!==k);$("err").textContent=""}
+$("kinds").onchange=showKind;
+document.querySelectorAll("a[data-kind]").forEach(a=>a.addEventListener("click",()=>{document.querySelector(`input[name=kind][value=${a.dataset.kind}]`).checked=true;showKind()}));
+const K={
+ resource:()=>{if(!v("r_title")||!isUrl(v("r_link"))||!v("r_creator"))return"Please add a title, a full link (starting with https://) and the creator.";return{template:"resource-submission.yml",title:"Resource: "+v("r_title"),res_title:v("r_title"),link:v("r_link"),creator:v("r_creator"),kind:v("r_type"),why:v("r_why")}},
+ tip:()=>{if(!v("t_title")||v("t_how").length<20)return"Please name your tip and explain it in at least a sentence or two.";if(v("t_link")&&!isUrl(v("t_link")))return"The clip link should be a full link starting with https://.";return{template:"tip-submission.yml",title:"Tip: "+v("t_title"),tip_title:v("t_title"),how:v("t_how"),clip:v("t_link"),credit:v("t_credit")}},
+ server:()=>{if(!v("s_name")||!v("s_invite")||!v("s_owner"))return"Please fill in the server name, invite link and who it belongs to.";if(!/^(https?:\/\/)?(www\.)?(discord\.gg|discord\.com\/invite|discord\.com\/servers)\/\S+$/i.test(v("s_invite")))return"That doesn't look like a Discord invite link.";return{template:"server-submission.yml",title:"Server: "+v("s_name"),server_name:v("s_name"),invite:v("s_invite"),owner:v("s_owner"),proof:v("s_proof"),description:v("s_desc")}},
+ idea:()=>{if(!v("i_title"))return"Please describe your idea in one line.";return{template:"idea.yml",title:"Idea: "+v("i_title"),idea:v("i_title"),details:v("i_more")}}
+};
+$("sf").onsubmit=e=>{e.preventDefault();const r=K[kind()]();
+ if(typeof r==="string"){$("err").textContent=r;return}
+ if(!$("ok").checked){$("err").textContent="Please tick the box to confirm you understand the vetting process.";return}
+ $("err").textContent="";for(const k in r)if(!r[k])delete r[k];
+ window.open(REPO+"?"+new URLSearchParams(r).toString(),"_blank","noopener")||(location.href=REPO+"?"+new URLSearchParams(r).toString())};
+
+const links=[...document.querySelectorAll("nav a")];
+const secObs=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){links.forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id));const cur=links.find(a=>a.hasAttribute("aria-current"));if(cur){const ul=cur.closest("ul"),l=cur.offsetLeft-ul.offsetLeft;if(l<ul.scrollLeft||l+cur.offsetWidth>ul.scrollLeft+ul.clientWidth)ul.scrollLeft=l-16}}},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>secObs.observe(s));
+}
+</script>
+<script src="notice.js"></script>
+<script src="changelog.js"></script>
+</body>
+</html>
